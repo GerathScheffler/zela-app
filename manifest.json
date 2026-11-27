@@ -1,0 +1,15 @@
+{
+  "name": "Zela — Zeladoria Cidadã",
+  "short_name": "Zela",
+  "description": "Registre e acompanhe problemas urbanos do seu bairro, inclusive sem internet. Projeto acadêmico com dados fictícios.",
+  "lang": "pt-BR",
+  "start_url": "./index.html#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#0f6b5c",
+  "icons": [
+    { "src": "assets/imagens/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/imagens/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ícone do Zela">
+  <rect width="512" height="512" rx="112" fill="#0f6b5c"/>
+  <path d="M256 84c-69 0-124 54-124 121 0 88 124 223 124 223s124-135 124-223c0-67-55-121-124-121z" fill="#f5f1e8"/>
+  <path d="M200 200h112l-96 84h96" fill="none" stroke="#c2410c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="96" y="440" width="320" height="16" rx="8" fill="#f2b705"/>
+</svg>
