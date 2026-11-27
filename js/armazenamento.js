@@ -6,7 +6,8 @@ const STATUS_VALIDOS = ['aberta', 'andamento', 'resolvida'];
 function registroValido(r) {
   return r && typeof r === 'object' && typeof r.id === 'string' &&
     typeof r.titulo === 'string' && typeof r.categoria === 'string' &&
-    STATUS_VALIDOS.includes(r.status);
+    STATUS_VALIDOS.includes(r.status) &&
+    (r.foto == null || (typeof r.foto === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(r.foto)));
 }
 
 export function carregarOcorrencias() {

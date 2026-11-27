@@ -86,6 +86,14 @@ Veja [`docs/roteiro-de-testes.md`](docs/roteiro-de-testes.md). As capturas ficam
 
 ## Cuidados éticos e legais
 
+**Segurança (resumo):**
+- Nenhum `innerHTML`: todo texto é inserido com `textContent`/`setAttribute`, evitando XSS.
+- Política de segurança de conteúdo (CSP) no `index.html`: só recursos do próprio domínio, sem scripts ou estilos inline, sem objetos embutidos.
+- Validação com listas permitidas (categoria, bairro, gravidade), limites de tamanho e intervalo de coordenadas; dados do `localStorage` são revalidados ao carregar (foto só aceita `data:image/jpeg|png|webp`).
+- Service Worker restrito a requisições GET da mesma origem; sem chamadas a servidores externos e sem credenciais.
+- Localização e foto só são usadas após ação do usuário e ficam apenas no aparelho.
+- Limitação: sendo um app 100% no navegador, os dados do `localStorage` podem ser lidos por quem usa o mesmo aparelho/perfil.
+
 - Finalidade exclusivamente acadêmica, informada no aplicativo.
 - Dados fictícios; o app orienta a não informar nomes, documentos, telefones ou endereços residenciais.
 - Aviso para não fotografar pessoas, rostos, placas ou residências; foto e localização são opcionais e acionadas só pelo usuário.

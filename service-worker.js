@@ -2,7 +2,7 @@
    Estratégia: pré-cache dos arquivos essenciais (App Shell) + "stale-while-revalidate"
    para os demais GET do mesmo domínio. Para publicar uma nova versão dos arquivos,
    basta incrementar VERSAO: o evento "activate" apaga os caches antigos. */
-const VERSAO = 'v1';
+const VERSAO = 'v2';
 const PREFIXO = 'zela-cache-';
 const CACHE = PREFIXO + VERSAO;
 
