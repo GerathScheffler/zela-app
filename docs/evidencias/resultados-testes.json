@@ -1,0 +1,106 @@
+{
+  "navegador": "Chrome/158.0.8127.88",
+  "data": "2026-11-27T23:48:48.887Z",
+  "resultados": [
+    {
+      "id": "T1",
+      "ok": true,
+      "obs": "4 rotas com apenas uma tela visível e item de menu ativo; rota #/xyz redirecionou para #/inicio"
+    },
+    {
+      "id": "T0",
+      "ok": true,
+      "obs": "Botão de exemplos carregou 3 ocorrências fictícias"
+    },
+    {
+      "id": "T2",
+      "ok": true,
+      "obs": "5 mensagens de erro exibidas e envio bloqueado"
+    },
+    {
+      "id": "T3",
+      "ok": true,
+      "obs": "Título só com espaços: \"⚠ Informe um título.\"; descrição curta: \"⚠ A descrição precisa ter ao menos 10 caracteres.\""
+    },
+    {
+      "id": "T4",
+      "ok": true,
+      "obs": "Registro salvo e listado (4 cartões, antes 3), rota #/ocorrencias; título gravado sem espaços extras"
+    },
+    {
+      "id": "T16a",
+      "ok": true,
+      "obs": "Miniatura gerada em JPEG (canvas) a partir de PNG 600x600"
+    },
+    {
+      "id": "T5",
+      "ok": true,
+      "obs": "Após F5: 4 registros no localStorage e 4 cartões na tela; título gravado: \"Buraco na Rua das Flores\""
+    },
+    {
+      "id": "T7",
+      "ok": true,
+      "obs": "Total 4; categoria \"buraco\": 2; situação \"resolvida\": 1"
+    },
+    {
+      "id": "T8a",
+      "ok": true,
+      "obs": "Situação alterada para \"Em andamento\" e mantida após F5 (2 registro(s) nessa situação)"
+    },
+    {
+      "id": "T8b",
+      "ok": true,
+      "obs": "Edição salva e persistida no localStorage"
+    },
+    {
+      "id": "T9",
+      "ok": true,
+      "obs": "confirm exibido (\"Excluir a ocorrência \"Título editado no teste…\"); registros 4 → 3"
+    },
+    {
+      "id": "T12",
+      "ok": true,
+      "obs": "Sem Web Share no Chrome desktop headless → fallback; mensagem: \"Compartilhamento indisponível: o texto foi copiado para a área de transferência.\"; área de transferência começa com: \"Zela (projeto acadêmico) — Buraco na via\""
+    },
+    {
+      "id": "T10",
+      "ok": true,
+      "obs": "Coordenadas EMULADAS (Chrome DevTools) preenchidas: -10.87770, -61.95170"
+    },
+    {
+      "id": "T11",
+      "ok": true,
+      "obs": "Sem permissão: \"Permissão de localização negada. Você pode informar as coordenadas ou um ponto de referênc\"; campos manuais utilizáveis: true"
+    },
+    {
+      "id": "T6",
+      "ok": true,
+      "obs": "App abriu normalmente (0 registros), backup salvo em \":corrompido\"; erros de console: 0"
+    },
+    {
+      "id": "T13",
+      "ok": true,
+      "obs": "SW activated; caches zela-cache-v2; 13 arquivos"
+    },
+    {
+      "id": "T14",
+      "ok": true,
+      "obs": "Recarregada sem rede: indicador \"● Offline\", banner \"Você está sem conexão. O Zela continua funcionando…\"; registro salvo offline (1)"
+    },
+    {
+      "id": "T14b",
+      "ok": true,
+      "obs": "Ao voltar a rede: \"● Online\""
+    },
+    {
+      "id": "T17",
+      "ok": true,
+      "obs": "360px: sem rolagem horizontal = true"
+    },
+    {
+      "id": "Console",
+      "ok": true,
+      "obs": "0 erros de console durante a bateria"
+    }
+  ]
+}
