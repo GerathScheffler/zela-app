@@ -102,7 +102,7 @@ Veja [`docs/roteiro-de-testes.md`](docs/roteiro-de-testes.md). As capturas ficam
 
 ## Links
 
-- Relatório (PDF): [LINK-DO-RELATORIO]
+- Relatório (PDF): [docs/relatorio-tecnico.pdf](docs/relatorio-tecnico.pdf)
 - Vídeo: [LINK-DO-VIDEO]
 - Aplicação publicada (GitHub Pages): https://gerathscheffler.github.io/zela-app/
 - Repositório: https://github.com/GerathScheffler/zela-app
