@@ -1,0 +1,58 @@
+{
+  "versao": 1,
+  "categorias": [
+    { "id": "buraco", "nome": "Buraco na via", "icone": "🕳️" },
+    { "id": "lixo", "nome": "Lixo / entulho", "icone": "🗑️" },
+    { "id": "iluminacao", "nome": "Iluminação pública", "icone": "💡" },
+    { "id": "alagamento", "nome": "Alagamento / drenagem", "icone": "🌊" },
+    { "id": "calcada", "nome": "Calçada danificada", "icone": "🚧" },
+    { "id": "outro", "nome": "Outro problema urbano", "icone": "📍" }
+  ],
+  "gravidades": [
+    { "id": "baixa", "nome": "Baixa", "descricao": "Incômodo, sem risco imediato" },
+    { "id": "media", "nome": "Média", "descricao": "Atrapalha o dia a dia" },
+    { "id": "alta", "nome": "Alta", "descricao": "Risco para pessoas ou veículos" }
+  ],
+  "status": [
+    { "id": "aberta", "nome": "Aberta" },
+    { "id": "andamento", "nome": "Em andamento" },
+    { "id": "resolvida", "nome": "Resolvida" }
+  ],
+  "bairros": [
+    "Jardim Aurora (fictício)",
+    "Vila Esperança (fictício)",
+    "Residencial Ipê (fictício)",
+    "Parque dos Buritis (fictício)",
+    "Novo Horizonte (fictício)",
+    "Setor das Acácias (fictício)"
+  ],
+  "exemplos": [
+    {
+      "categoria": "buraco",
+      "titulo": "Buraco grande na rua principal",
+      "descricao": "Buraco de cerca de um metro em frente à praça, perigoso para motos e bicicletas.",
+      "bairro": "Jardim Aurora (fictício)",
+      "gravidade": "alta",
+      "status": "aberta",
+      "referencia": "Em frente à praça central (fictícia)"
+    },
+    {
+      "categoria": "iluminacao",
+      "titulo": "Poste apagado há uma semana",
+      "descricao": "A rua fica totalmente escura à noite e os moradores têm medo de caminhar.",
+      "bairro": "Vila Esperança (fictício)",
+      "gravidade": "media",
+      "status": "andamento",
+      "referencia": "Esquina da rua das Flores (fictícia)"
+    },
+    {
+      "categoria": "lixo",
+      "titulo": "Entulho acumulado no terreno baldio",
+      "descricao": "Sacos de lixo e restos de obra acumulados atraem insetos e mau cheiro.",
+      "bairro": "Residencial Ipê (fictício)",
+      "gravidade": "baixa",
+      "status": "resolvida",
+      "referencia": ""
+    }
+  ]
+}
