@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zela — Zeladoria Cidadã</title>
+  <meta name="description" content="Registre e acompanhe problemas urbanos do seu bairro, mesmo sem internet. Projeto acadêmico com dados fictícios.">
+  <meta name="theme-color" content="#0f6b5c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/imagens/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/imagens/icone.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div id="banner-conexao" class="banner-conexao" role="status" hidden></div>
+
+  <header class="topo">
+    <a class="marca" href="#/inicio" aria-label="Zela — ir para o início">
+      <img src="assets/imagens/icone.svg" alt="" width="36" height="36">
+      <span>Zela</span>
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#/inicio" data-rota="inicio"><span class="menu-icone" aria-hidden="true">🏠</span><span>Início</span></a></li>
+        <li><a href="#/registrar" data-rota="registrar"><span class="menu-icone" aria-hidden="true">➕</span><span>Registrar</span></a></li>
+        <li><a href="#/ocorrencias" data-rota="ocorrencias"><span class="menu-icone" aria-hidden="true">📋</span><span>Ocorrências</span></a></li>
+        <li><a href="#/sobre" data-rota="sobre"><span class="menu-icone" aria-hidden="true">ℹ️</span><span>Sobre</span></a></li>
+      </ul>
+    </nav>
+    <span id="indicador-conexao" class="indicador" aria-hidden="true">● Online</span>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- Tela 1: Início -->
+    <section id="tela-inicio" data-tela="inicio" aria-labelledby="titulo-inicio" hidden>
+      <div class="heroi">
+        <p class="selo">Ji-Paraná/RO · Projeto acadêmico</p>
+        <h1 id="titulo-inicio">Cuide do seu bairro. <em>Zele.</em></h1>
+        <p>Registre buracos, lixo, falhas de iluminação e alagamentos, acompanhe a situação e compartilhe com a vizinhança — até sem internet.</p>
+        <a class="botao botao-acento" href="#/registrar">Registrar um problema</a>
+      </div>
+
+      <h2 class="titulo-secao">Panorama</h2>
+      <ul class="painel" id="painel-resumo" aria-label="Resumo das ocorrências"></ul>
+
+      <div id="status-dados" class="status-dados" role="status" aria-live="polite"></div>
+
+      <h2 class="titulo-secao">Como funciona</h2>
+      <ol class="passos">
+        <li><strong>Registre</strong> o problema com categoria, descrição, bairro e, se quiser, foto e localização.</li>
+        <li><strong>Acompanhe</strong> a situação: aberta, em andamento ou resolvida.</li>
+        <li><strong>Compartilhe</strong> a ocorrência com a associação de bairro ou vizinhos.</li>
+      </ol>
+
+      <h2 class="titulo-secao">Mais recentes</h2>
+      <ul class="lista-recentes" id="lista-recentes"></ul>
+
+      <p class="aviso-academico">⚠️ Aplicativo de finalidade <strong>exclusivamente acadêmica</strong>. Os dados são fictícios, ficam apenas no seu navegador e <strong>nada é enviado a prefeituras ou órgãos públicos</strong>.</p>
+    </section>
+
+    <!-- Tela 2: Registrar -->
+    <section id="tela-registrar" data-tela="registrar" aria-labelledby="titulo-registrar" hidden>
+      <h1 id="titulo-registrar">Registrar ocorrência</h1>
+      <p class="ajuda">Campos com <span class="obrigatorio" aria-hidden="true">*</span><span class="so-leitor">asterisco</span> são obrigatórios.</p>
+
+      <div id="msg-form" class="mensagem" role="alert" hidden></div>
+
+      <form id="form-ocorrencia" novalidate autocomplete="off">
+        <div class="campo">
+          <label for="categoria">Categoria <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="categoria" name="categoria" required aria-required="true" aria-describedby="erro-categoria"></select>
+          <p class="erro" id="erro-categoria" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="titulo">Título <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="titulo" name="titulo" type="text" maxlength="80" required aria-required="true" aria-describedby="ajuda-titulo erro-titulo" placeholder="Ex.: Buraco na rua em frente à escola">
+          <p class="ajuda" id="ajuda-titulo">De 5 a 80 caracteres.</p>
+          <p class="erro" id="erro-titulo" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <textarea id="descricao" name="descricao" rows="4" maxlength="500" required aria-required="true" aria-describedby="ajuda-descricao erro-descricao" placeholder="Descreva o problema e os riscos que ele causa."></textarea>
+          <p class="ajuda" id="ajuda-descricao">De 10 a 500 caracteres. <span id="contador-descricao">0/500</span></p>
+          <p class="erro" id="erro-descricao" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="bairro">Bairro (fictício) <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="bairro" name="bairro" required aria-required="true" aria-describedby="erro-bairro"></select>
+          <p class="erro" id="erro-bairro" hidden></p>
+        </div>
+
+        <fieldset class="campo" aria-describedby="erro-gravidade">
+          <legend>Gravidade <span class="obrigatorio" aria-hidden="true">*</span></legend>
+          <div id="grupo-gravidade" class="opcoes"></div>
+          <p class="erro" id="erro-gravidade" hidden></p>
+        </fieldset>
+
+        <fieldset class="campo caixa">
+          <legend>Localização (opcional)</legend>
+          <p class="ajuda">Use o GPS ou informe manualmente. Se preferir, descreva apenas um ponto de referência — <strong>não informe endereço residencial</strong>.</p>
+          <button type="button" id="btn-localizar" class="botao botao-secundario">📍 Usar minha localização</button>
+          <p id="msg-geo" class="mensagem" role="status" hidden></p>
+          <div class="grade-2">
+            <div class="campo">
+              <label for="latitude">Latitude</label>
+              <input id="latitude" name="latitude" type="text" inputmode="decimal" aria-describedby="erro-localizacao" placeholder="-10.88">
+            </div>
+            <div class="campo">
+              <label for="longitude">Longitude</label>
+              <input id="longitude" name="longitude" type="text" inputmode="decimal" aria-describedby="erro-localizacao" placeholder="-61.95">
+            </div>
+          </div>
+          <p class="erro" id="erro-localizacao" hidden></p>
+          <div class="campo">
+            <label for="referencia">Ponto de referência</label>
+            <input id="referencia" name="referencia" type="text" maxlength="100" aria-describedby="erro-referencia" placeholder="Ex.: ao lado da praça (fictícia)">
+            <p class="erro" id="erro-referencia" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="campo caixa">
+          <legend>Foto (opcional)</legend>
+          <p class="aviso-foto">📷 <strong>Não fotografe pessoas, rostos, placas de veículos ou residências.</strong> Fotografe apenas o problema na via.</p>
+          <label for="foto" class="botao botao-secundario botao-arquivo">Escolher ou tirar foto</label>
+          <input id="foto" name="foto" type="file" accept="image/*" capture="environment" class="so-leitor-input">
+          <p id="msg-foto" class="mensagem" role="status" hidden></p>
+          <div id="previa-foto" class="previa" hidden>
+            <img id="img-previa" alt="Prévia da foto selecionada" width="160" height="120">
+            <button type="button" id="btn-remover-foto" class="botao botao-pequeno botao-perigo">Remover foto</button>
+          </div>
+        </fieldset>
+
+        <div class="acoes">
+          <button type="submit" id="btn-salvar" class="botao botao-acento">Registrar ocorrência</button>
+          <button type="button" id="btn-limpar" class="botao botao-secundario">Limpar</button>
+          <button type="button" id="btn-cancelar-edicao" class="botao botao-secundario" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tela 3: Ocorrências -->
+    <section id="tela-ocorrencias" data-tela="ocorrencias" aria-labelledby="titulo-ocorrencias" hidden>
+      <h1 id="titulo-ocorrencias">Ocorrências</h1>
+      <div class="filtros">
+        <div class="campo">
+          <label for="filtro-status">Situação</label>
+          <select id="filtro-status"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-categoria">Categoria</label>
+          <select id="filtro-categoria"></select>
+        </div>
+      </div>
+      <div id="msg-lista" class="mensagem" role="status" aria-live="polite" hidden></div>
+      <p id="contagem" class="ajuda" aria-live="polite"></p>
+      <ul id="lista-ocorrencias" class="lista"></ul>
+      <div id="vazio" class="vazio" hidden>
+        <p>Nenhuma ocorrência encontrada.</p>
+        <a class="botao botao-acento" href="#/registrar">Registrar a primeira</a>
+        <button type="button" id="btn-exemplos" class="botao botao-secundario">Carregar exemplos fictícios</button>
+      </div>
+    </section>
+
+    <!-- Tela 4: Sobre -->
+    <section id="tela-sobre" data-tela="sobre" aria-labelledby="titulo-sobre" hidden>
+      <h1 id="titulo-sobre">Sobre o Zela</h1>
+      <p class="aviso-academico">⚠️ <strong>Finalidade exclusivamente acadêmica.</strong> Trabalho N2 da disciplina Introdução ao Desenvolvimento para Dispositivos Móveis. Não substitui os canais oficiais da prefeitura e <strong>não envia dados a nenhum órgão</strong>.</p>
+
+      <h2>O problema</h2>
+      <p>Moradores e associações de bairro de Ji-Paraná/RO nem sempre têm um canal simples, que funcione até sem internet, para registrar e acompanhar problemas urbanos como buracos, lixo, iluminação e alagamentos.</p>
+
+      <h2>A solução</h2>
+      <p>O Zela é um PWA que permite registrar ocorrências com foto e localização opcionais, acompanhar a situação de cada uma e compartilhá-las, funcionando offline após o primeiro carregamento.</p>
+
+      <h2>Privacidade e ética</h2>
+      <ul>
+        <li>Todos os dados ficam no <code>localStorage</code> do seu navegador; nada é enviado a servidores.</li>
+        <li>Use apenas dados fictícios. Não informe nomes, documentos, telefones ou endereços residenciais.</li>
+        <li>Não fotografe pessoas, rostos, placas ou residências.</li>
+        <li>Localização e foto são opcionais e só são usadas mediante sua ação.</li>
+      </ul>
+
+      <h2>Integrantes</h2>
+      <ul>
+        <li>Alan Gerath da Silva Scheffler</li>
+      </ul>
+
+      <h2>Recursos utilizados</h2>
+      <p>HTML, CSS e JavaScript puros (sem bibliotecas), APIs: Fetch, localStorage, Geolocation, Canvas, Web Share, Clipboard, Service Worker e Cache. Ícone SVG próprio, criado para este projeto.</p>
+
+      <p class="ajuda">Versão do aplicativo: <span id="versao-app">1.0.0</span></p>
+    </section>
+
+  </main>
+
+  <div id="anuncios" class="so-leitor" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
